@@ -1,0 +1,59 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id           String    @id @default(uuid())
+  name         String
+  email        String    @unique
+  passwordHash String
+  role         String    @default("USER") // USER | ADMIN (never settable via public registration)
+  bookings     Booking[]
+  createdAt    DateTime  @default(now())
+  updatedAt    DateTime  @updatedAt
+}
+
+model Event {
+  id               String    @id @default(uuid())
+  eventCode        String    @unique
+  name             String
+  description      String
+  venue            String
+  category         String // concert | theatre | conference | sports | exhibition
+  dateTime         DateTime
+  ticketPriceMinor Int // paise: 15000 = Rs 150.00 (integers avoid rounding errors)
+  currencyCode     String    @default("INR")
+  totalSeats       Int
+  availableSeats   Int
+  imageUrl         String?
+  isDeleted        Boolean   @default(false) // soft delete keeps booking history intact
+  bookings         Booking[]
+  createdAt        DateTime  @default(now())
+  updatedAt        DateTime  @updatedAt
+
+  @@index([dateTime])
+  @@index([category])
+}
+
+model Booking {
+  id                        String    @id @default(uuid())
+  userId                    String
+  eventId                   String
+  tickets                   Int
+  ticketPriceAtBookingMinor Int // price snapshot, never changes after booking
+  totalPriceMinor           Int
+  currencyCode              String
+  bookedAt                  DateTime  @default(now())
+  status                    String    @default("CONFIRMED") // CONFIRMED | CANCELLED
+  cancelledAt               DateTime?
+  user                      User      @relation(fields: [userId], references: [id])
+  event                     Event     @relation(fields: [eventId], references: [id])
+
+  @@index([userId])
+  @@index([eventId])
+}
