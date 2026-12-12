@@ -1,4 +1,4 @@
-import type { Category } from '../types';
+import type { Category, EventItem } from '../types';
 
 // Prices arrive in paise: 150000 -> "₹1,500". Zero shows as "Free".
 export function formatPrice(minor: number, currency = 'INR'): string {
@@ -75,3 +75,19 @@ export const CATEGORY_META: Record<
 };
 
 export const CATEGORY_ORDER: Category[] = ['concert', 'theatre', 'conference', 'sports', 'exhibition'];
+
+export type EventStatus = 'started' | 'soldOut' | 'low' | 'available';
+
+// "Only N left" appears at or below this many seats
+export const LOW_SEATS_THRESHOLD = 10;
+
+// One place decides what an event "is" right now: started, sold out, nearly full or open
+export function getEventStatus(
+  event: Pick<EventItem, 'dateTime' | 'availableSeats'>,
+  now = new Date(),
+): EventStatus {
+  if (new Date(event.dateTime) <= now) return 'started';
+  if (event.availableSeats === 0) return 'soldOut';
+  if (event.availableSeats <= LOW_SEATS_THRESHOLD) return 'low';
+  return 'available';
+}
