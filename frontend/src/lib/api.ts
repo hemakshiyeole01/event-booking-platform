@@ -53,6 +53,9 @@ export function getErrorMessage(error: unknown): string {
   return 'Something went wrong. Please try again.';
 }
 
+export const isNotFoundError = (error: unknown) =>
+  isAxiosError(error) && error.response?.status === 404;
+
 export const authApi = {
   register: (input: { name: string; email: string; password: string }) =>
     http.post<AuthResponse>('/auth/register', input).then((res) => res.data),

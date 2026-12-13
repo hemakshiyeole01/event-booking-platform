@@ -3,6 +3,8 @@ import { defineConfig } from 'vitest/config';
 export default defineConfig({
   test: {
     environment: 'node',
+    // Only the TypeScript tests; compiled copies in dist/ must never run
+    include: ['tests/**/*.test.ts'],
     globalSetup: ['./tests/globalSetup.ts'],
     // Tests use their own database file, never dev.db
     env: {

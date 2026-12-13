@@ -91,3 +91,6 @@ export function getEventStatus(
   if (event.availableSeats <= LOW_SEATS_THRESHOLD) return 'low';
   return 'available';
 }
+
+// Short, readable booking reference shown to users, e.g. "3F9A1C2B"
+export const bookingRef = (id: string) => id.slice(0, 8).toUpperCase();

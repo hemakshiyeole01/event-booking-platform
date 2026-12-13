@@ -1,9 +1,10 @@
-import { useEffect, useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import type { ReactNode } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import EventCard from '../components/EventCard';
 import SearchFilters, { EMPTY_FILTERS, toEventFilters } from '../components/SearchFilters';
 import type { FilterForm } from '../components/SearchFilters';
+import BookingModal from '../components/BookingModal';
 import { useAuth } from '../context/AuthContext';
 import { eventsApi, getErrorMessage } from '../lib/api';
 import { CATEGORY_META, CATEGORY_ORDER } from '../lib/format';
@@ -104,6 +105,7 @@ function CategoryChip({ active, onClick, children }: { active: boolean; onClick:
 }
 
 // What logged-in users see: real events from the API
+// What logged-in users see: real events from the API
 function Discovery() {
   const [draft, setDraft] = useState<FilterForm>(EMPTY_FILTERS); // what the form shows
   const [applied, setApplied] = useState<FilterForm>(EMPTY_FILTERS); // what was last searched
@@ -111,6 +113,7 @@ function Discovery() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
   const [reloadKey, setReloadKey] = useState(0);
+  const [bookingId, setBookingId] = useState<string | null>(null); // event open in the popup
 
   // Search whenever the applied filters change; "ignore" drops answers from outdated requests
   useEffect(() => {
@@ -132,6 +135,17 @@ function Discovery() {
       ignore = true;
     };
   }, [applied, reloadKey]);
+
+  // Quiet reload after a booking: updates seat counts without showing the loading skeleton
+  const refresh = useCallback(() => {
+    eventsApi
+      .search(toEventFilters(applied))
+      .then(setEvents)
+      .catch(() => undefined);
+  }, [applied]);
+
+  // The popup reads its event from the list, so it always shows the latest seat count
+  const bookingEvent = events.find((event) => event.id === bookingId);
 
   function chooseCategory(category: Category | '') {
     const next = { ...draft, category };
@@ -199,11 +213,15 @@ function Discovery() {
         ) : (
           <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
             {events.map((event) => (
-              <EventCard key={event.id} event={event} />
+              <EventCard key={event.id} event={event} onBook={(chosen) => setBookingId(chosen.id)} />
             ))}
           </div>
         )}
       </div>
+
+      {bookingEvent && (
+        <BookingModal event={bookingEvent} onClose={() => setBookingId(null)} onChanged={refresh} />
+      )}
     </>
   );
 }
