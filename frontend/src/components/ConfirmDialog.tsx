@@ -1,12 +1,15 @@
 import { useEffect, useRef } from 'react';
+import type { ReactNode } from 'react';
 
 interface Props {
   title: string;
   message: string;
   confirmLabel: string;
   cancelLabel?: string;
+  tone?: 'danger' | 'primary';
   busy?: boolean;
   error?: string;
+  children?: ReactNode; // extra content, e.g. an input
   onConfirm: () => void;
   onClose: () => void;
 }
@@ -17,8 +20,10 @@ export default function ConfirmDialog({
   message,
   confirmLabel,
   cancelLabel = 'Keep it',
+  tone = 'danger',
   busy = false,
   error,
+  children,
   onConfirm,
   onClose,
 }: Props) {
@@ -46,6 +51,8 @@ export default function ConfirmDialog({
         <h2 className="text-lg font-bold">{title}</h2>
         <p className="mt-2 text-sm text-slate-600">{message}</p>
 
+        {children && <div className="mt-4">{children}</div>}
+
         {error && (
           <p role="alert" className="mt-4 rounded-lg bg-red-50 px-3 py-2 text-sm text-red-700">
             {error}
@@ -58,7 +65,7 @@ export default function ConfirmDialog({
           </button>
           <button
             type="button"
-            className="btn bg-red-600 text-white hover:bg-red-700"
+            className={`btn ${tone === 'danger' ? 'bg-red-600 text-white hover:bg-red-700' : 'btn-primary'}`}
             onClick={onConfirm}
             disabled={busy}
           >
