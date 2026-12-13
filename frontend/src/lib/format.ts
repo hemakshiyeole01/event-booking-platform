@@ -1,4 +1,4 @@
-import type { Category, EventItem } from '../types';
+import type { Booking, Category, EventItem } from '../types';
 
 // Prices arrive in paise: 150000 -> "₹1,500". Zero shows as "Free".
 export function formatPrice(minor: number, currency = 'INR'): string {
@@ -94,3 +94,14 @@ export function getEventStatus(
 
 // Short, readable booking reference shown to users, e.g. "3F9A1C2B"
 export const bookingRef = (id: string) => id.slice(0, 8).toUpperCase();
+
+export type BookingState = 'upcoming' | 'past' | 'cancelled';
+
+// Where a booking belongs: cancelled, still ahead of us, or already over
+export function getBookingState(
+  booking: Pick<Booking, 'status' | 'event'>,
+  now = new Date(),
+): BookingState {
+  if (booking.status === 'CANCELLED') return 'cancelled';
+  return new Date(booking.event.dateTime) > now ? 'upcoming' : 'past';
+}
