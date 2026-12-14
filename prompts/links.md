@@ -30,7 +30,7 @@ Conversation Link: https://gemini.google.com/share/d/1MRIr-Y1o4V2qwHi228Q-qD1z8G
 
 ## 2. Design References
 
-![arthaus-reference](docs/arthaus-reference.png)
+![arthaus-reference](../docs/arthaus-reference.png)
 
 ## 3. Technical Documentation
 - [Express.js](https://expressjs.com/)
