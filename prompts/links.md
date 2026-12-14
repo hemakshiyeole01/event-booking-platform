@@ -29,7 +29,8 @@ Conversation Link: https://claude.ai/share/420e44ed-165d-4894-b251-c80eba3b9fde
 Conversation Link: https://gemini.google.com/share/d/1MRIr-Y1o4V2qwHi228Q-qD1z8GisLYCX?usp=sharing
 
 ## 2. Design References
-- Final UI reference: `docs\arthaus-reference.png`
+
+![arthaus-reference](docs/arthaus-reference.png)
 
 ## 3. Technical Documentation
 - [Express.js](https://expressjs.com/)
