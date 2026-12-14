@@ -208,7 +208,6 @@ Most of the application code, the tests and the commit messages were generated b
   - When I saw that the PDF asks for a Book button on each event, I asked for one on the event cards, and it opens a quick-book popup.
 - **Verification:** After every phase I ran the test suite and tried the feature in the browser against the seeded data using a checklist. I reported the errors that appeared on my machine so they could be fixed.
 - **Honest attribution:** Every commit names the tools that helped. I noticed my first commit had left out ChatGPT, which drafted the plan behind it, so I corrected it.
-- [ADD ONLY IF TRUE: any test, function or file you typed or changed yourself, named specifically, for example "I wrote the DELETE tests in events.test.ts and the toEventFilters function myself". Delete this line if there is none.]
 
 ### Problems I found in AI output
 
