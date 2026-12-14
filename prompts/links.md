@@ -43,6 +43,6 @@ Conversation Link: https://gemini.google.com/share/d/1MRIr-Y1o4V2qwHi228Q-qD1z8G
 - [Supertest](https://github.com/ladjs/supertest)
 
 ## 4. Repository
-- GitHub Repository: [\[Repository link\]](https://github.com/hemakshiyeole01/event-booking-platform)
+- GitHub Repository: https://github.com/hemakshiyeole01/event-booking-platform
 
 ---
