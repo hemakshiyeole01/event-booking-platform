@@ -162,7 +162,7 @@ The frontend has a small test file for its formatting and filter helpers (`npm t
 | ![Search and filters](docs/screenshots/04-search-filters.png) | ![Quick book](docs/screenshots/05-quick-book.png) |
 | ![Event details](docs/screenshots/06-event-details.png) | ![My bookings](docs/screenshots/07-my-bookings.png) |
 | ![Cancel](docs/screenshots/08-cancel-dialog.png) | ![Admin dashboard](docs/screenshots/09-admin-dashboard.png) |
-| ![Event form](docs/screenshots/10-admin-event-form.png) | ![Mobile](docs/screenshots/11-mobile.png) |
+| ![Event form](docs/screenshots/10-admin-event-form.png) |
 
 ## Design decisions
 

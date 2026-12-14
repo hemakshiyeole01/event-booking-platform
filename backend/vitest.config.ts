@@ -14,5 +14,11 @@ export default defineConfig({
     },
     // SQLite is a single file, so run test files one at a time
     fileParallelism: false,
+    coverage: {
+      provider: 'v8',
+      include: ['src/**/*.ts'],
+      exclude: ['src/server.ts'], // just starts the HTTP server
+      reporter: ['text', 'html'],
+    },
   },
 });

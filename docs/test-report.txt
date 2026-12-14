@@ -1,0 +1,130 @@
+﻿node.exe : [33m(!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the 
+default in a future major version of Vite:
+At line:1 char:1
++ & "C:\Program Files\nodejs/node.exe" "C:\Program Files\nodejs/node_mo ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: ([33m(!) Your V...ersion of Vite::String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+  - ESM syntax in a file loaded as CommonJS (vitest.config.ts:1:1). Use a `.mjs` extension or set `"type": "module"` in the closest 
+package.json
+Set `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.[39m
+
+[1m[30m[46m RUN [49m[39m[22m [36mv5.1.2 [39m[90mC:/Users/HEMAKSHI/Downloads/arthaus/backend[39m
+
+warn The configuration property `package.json#prisma` is deprecated and will be removed in Prisma 7. Please migrate to a Prisma config 
+file (e.g., `prisma.config.ts`).
+For more information, see: https://pris.ly/prisma-config
+
+Environment variables loaded from .env
+Prisma schema loaded from prisma\schema.prisma
+Datasource "db": SQLite database "test.db" at "file:./test.db"
+
+SQLite database test.db created at file:./test.db
+
+1 migration found in prisma/migrations
+
+Applying migration `20261211125038_init`
+
+The following migration(s) have been applied:
+
+migrations/
+  ΓööΓöÇ 20261211125038_init/
+    ΓööΓöÇ migration.sql
+      
+All migrations have been successfully applied.
+ [32mΓ£ô[39m tests/events.test.ts[2m > [22mPOST /api/events[2m > [22mlets an admin create an event with all seats available[32m 181[2mms[22m[39m
+ [32mΓ£ô[39m tests/events.test.ts[2m > [22mPOST /api/events[2m > [22mnormalises the event code to upper case[32m 44[2mms[22m[39m
+ [32mΓ£ô[39m tests/events.test.ts[2m > [22mPOST /api/events[2m > [22mrejects a normal user with 403[32m 33[2mms[22m[39m
+ [32mΓ£ô[39m tests/events.test.ts[2m > [22mPOST /api/events[2m > [22mrejects a request without a token with 401[32m 22[2mms[22m[39m
+ [32mΓ£ô[39m tests/events.test.ts[2m > [22mPOST /api/events[2m > [22mrejects a duplicate event code with a clear 409 error[32m 54[2mms[22m[39m
+ [32mΓ£ô[39m tests/events.test.ts[2m > [22mPOST /api/events[2m > [22mtreats event codes as case-insensitive[32m 40[2mms[22m[39m
+ [32mΓ£ô[39m tests/events.test.ts[2m > [22mPOST /api/events[2m > [22mrejects invalid input with 400 and field-level details[32m 33[2mms[22m[39m
+ [32mΓ£ô[39m tests/events.test.ts[2m > [22mPOST /api/events[2m > [22mrejects a fractional seat count[32m 22[2mms[22m[39m
+ [32mΓ£ô[39m tests/events.test.ts[2m > [22mPOST /api/events[2m > [22mallows admins to record an event in the past[32m 38[2mms[22m[39m
+ [32mΓ£ô[39m tests/events.test.ts[2m > [22mGET /api/events[2m > [22mrequires login[32m 24[2mms[22m[39m
+ [32mΓ£ô[39m tests/events.test.ts[2m > [22mGET /api/events[2m > [22mlists only upcoming events, soonest first[32m 55[2mms[22m[39m
+ [32mΓ£ô[39m tests/events.test.ts[2m > [22mGET /api/events[2m > [22mkeeps sold-out events in the list[32m 40[2mms[22m[39m
+ [32mΓ£ô[39m tests/events.test.ts[2m > [22mGET /api/events[2m > [22mincludes past events for admins who ask for them[32m 44[2mms[22m[39m
+ [32mΓ£ô[39m tests/events.test.ts[2m > [22mGET /api/events[2m > [22mignores includePast for normal users[32m 50[2mms[22m[39m
+ [32mΓ£ô[39m tests/events.test.ts[2m > [22mGET /api/events/:id[2m > [22mrequires login[32m 30[2mms[22m[39m
+ [32mΓ£ô[39m tests/events.test.ts[2m > [22mGET /api/events/:id[2m > [22mreturns the event[32m 35[2mms[22m[39m
+ [32mΓ£ô[39m tests/events.test.ts[2m > [22mGET /api/events/:id[2m > [22mstill returns events that have already happened[32m 32[2mms[22m[39m
+ [32mΓ£ô[39m tests/events.test.ts[2m > [22mGET /api/events/:id[2m > [22mreturns 404 for an unknown id[32m 27[2mms[22m[39m
+ [32mΓ£ô[39m tests/events.test.ts[2m > [22mGET /api/events/:id[2m > [22mreturns 404 for a soft-deleted event[32m 31[2mms[22m[39m
+ [32mΓ£ô[39m tests/events.test.ts[2m > [22mGET /api/events/search[2m > [22mrequires login[32m 50[2mms[22m[39m
+ [32mΓ£ô[39m tests/events.test.ts[2m > [22mGET /api/events/search[2m > [22msearches by name, ignoring case and matching part of the name[32m 54[2mms[22m[39m
+ [32mΓ£ô[39m tests/events.test.ts[2m > [22mGET /api/events/search[2m > [22msearches by venue[32m 51[2mms[22m[39m
+ [32mΓ£ô[39m tests/events.test.ts[2m > [22mGET /api/events/search[2m > [22msearches by category[32m 53[2mms[22m[39m
+ [32mΓ£ô[39m tests/events.test.ts[2m > [22mGET /api/events/search[2m > [22msearches by date range[32m 52[2mms[22m[39m
+ [32mΓ£ô[39m tests/events.test.ts[2m > [22mGET /api/events/search[2m > [22mtreats a date-only endDate as the whole day[32m 54[2mms[22m[39m
+ [32mΓ£ô[39m tests/events.test.ts[2m > [22mGET /api/events/search[2m > [22msearches by price range (paise)[32m 54[2mms[22m[39m
+ [32mΓ£ô[39m tests/events.test.ts[2m > [22mGET /api/events/search[2m > [22mcombines filters[32m 53[2mms[22m[39m
+ [32mΓ£ô[39m tests/events.test.ts[2m > [22mGET /api/events/search[2m > [22mhides past events unless the date range asks for them[32m 62[2mms[22m[39m
+ [32mΓ£ô[39m tests/events.test.ts[2m > [22mGET /api/events/search[2m > [22mreturns an empty list when nothing matches[32m 62[2mms[22m[39m
+ [32mΓ£ô[39m tests/events.test.ts[2m > [22mGET /api/events/search[2m > [22mrejects invalid filters with 400[32m 59[2mms[22m[39m
+ [32mΓ£ô[39m tests/events.test.ts[2m > [22mPUT /api/events/:id[2m > [22mlets an admin update details and keeps the fields that were not sent[32m 43[2mms[22m[39m
+ [32mΓ£ô[39m tests/events.test.ts[2m > [22mPUT /api/events/:id[2m > [22maccepts an event keeping its own code[32m 42[2mms[22m[39m
+ [32mΓ£ô[39m tests/events.test.ts[2m > [22mPUT /api/events/:id[2m > [22mrejects a code that belongs to another event with 409[32m 59[2mms[22m[39m
+ [32mΓ£ô[39m tests/events.test.ts[2m > [22mPUT /api/events/:id[2m > [22madds new seats to availability when total seats grow[32m 46[2mms[22m[39m
+ [32mΓ£ô[39m tests/events.test.ts[2m > [22mPUT /api/events/:id[2m > [22mrefuses to cut total seats below the seats already booked[32m 43[2mms[22m[39m
+ [32mΓ£ô[39m tests/events.test.ts[2m > [22mPUT /api/events/:id[2m > [22mrejects an empty update with 400[32m 123[2mms[22m[39m
+ [32mΓ£ô[39m tests/events.test.ts[2m > [22mPUT /api/events/:id[2m > [22mrejects a normal user with 403[32m 91[2mms[22m[39m
+ [32mΓ£ô[39m tests/events.test.ts[2m > [22mPUT /api/events/:id[2m > [22mreturns 404 for an unknown event[32m 41[2mms[22m[39m
+ [32mΓ£ô[39m tests/events.test.ts[2m > [22mDELETE /api/events/:id[2m > [22msoft-deletes: the row stays in the database but disappears from the API[32m 78[2mms[22m[39m
+ [32mΓ£ô[39m tests/events.test.ts[2m > [22mDELETE /api/events/:id[2m > [22mrejects a normal user with 403[32m 41[2mms[22m[39m
+ [32mΓ£ô[39m tests/events.test.ts[2m > [22mDELETE /api/events/:id[2m > [22mreturns 404 for an unknown event[32m 30[2mms[22m[39m
+ [32mΓ£ô[39m tests/events.test.ts[2m > [22mDELETE /api/events/:id[2m > [22mreturns 404 when the event is already deleted[32m 37[2mms[22m[39m
+ [32mΓ£ô[39m tests/events.test.ts[2m > [22mPOST /api/events/:id/add-seats[2m > [22madds seats to both total and available[32m 55[2mms[22m[39m
+ [32mΓ£ô[39m tests/events.test.ts[2m > [22mPOST /api/events/:id/add-seats[2m > [22mre-opens a sold-out event[32m 64[2mms[22m[39m
+ [32mΓ£ô[39m tests/events.test.ts[2m > [22mPOST /api/events/:id/add-seats[2m > [22mrejects zero, negative, fractional and missing seat counts[32m 59[2mms[22m[39m
+ [32mΓ£ô[39m tests/events.test.ts[2m > [22mPOST /api/events/:id/add-seats[2m > [22mrejects a normal user with 403[32m 42[2mms[22m[39m
+ [32mΓ£ô[39m tests/events.test.ts[2m > [22mPOST /api/events/:id/add-seats[2m > [22mreturns 404 for an unknown event[32m 33[2mms[22m[39m
+ [32mΓ£ô[39m tests/events.test.ts[2m > [22mGET /api/events/stats[2m > [22mreturns totals calculated from the database[32m 51[2mms[22m[39m
+ [32mΓ£ô[39m tests/events.test.ts[2m > [22mGET /api/events/stats[2m > [22mrejects a normal user with 403[32m 28[2mms[22m[39m
+ [32mΓ£ô[39m tests/auth.test.ts[2m > [22mPOST /api/auth/register[2m > [22mregisters a user and returns a token without the password hash[32m 269[2mms[22m[39m
+ [32mΓ£ô[39m tests/auth.test.ts[2m > [22mPOST /api/auth/register[2m > [22mstores a hashed password, never the plain text[33m 325[2mms[22m[39m
+ [32mΓ£ô[39m tests/auth.test.ts[2m > [22mPOST /api/auth/register[2m > [22mrejects a duplicate email with 409[33m 356[2mms[22m[39m
+ [32mΓ£ô[39m tests/auth.test.ts[2m > [22mPOST /api/auth/register[2m > [22mtreats emails as case-insensitive[33m 314[2mms[22m[39m
+ [32mΓ£ô[39m tests/auth.test.ts[2m > [22mPOST /api/auth/register[2m > [22mnever lets a public user choose the ADMIN role[32m 163[2mms[22m[39m
+ [32mΓ£ô[39m tests/auth.test.ts[2m > [22mPOST /api/auth/register[2m > [22mrejects invalid input with 400 and field-level details[32m 13[2mms[22m[39m
+ [32mΓ£ô[39m tests/auth.test.ts[2m > [22mPOST /api/auth/login[2m > [22mlogs in with correct credentials[32m 22[2mms[22m[39m
+ [32mΓ£ô[39m tests/auth.test.ts[2m > [22mPOST /api/auth/login[2m > [22mrejects a wrong password with 401[32m 23[2mms[22m[39m
+ [32mΓ£ô[39m tests/auth.test.ts[2m > [22mPOST /api/auth/login[2m > [22mrejects an unknown email with the same 401 message[32m 31[2mms[22m[39m
+ [32mΓ£ô[39m tests/auth.test.ts[2m > [22mGET /api/auth/me (JWT protection)[2m > [22mreturns the current user for a valid token[32m 25[2mms[22m[39m
+ [32mΓ£ô[39m tests/auth.test.ts[2m > [22mGET /api/auth/me (JWT protection)[2m > [22mrejects a request without a token with 401[32m 12[2mms[22m[39m
+ [32mΓ£ô[39m tests/auth.test.ts[2m > [22mGET /api/auth/me (JWT protection)[2m > [22mrejects an invalid token with 401[32m 7[2mms[22m[39m
+ [32mΓ£ô[39m tests/auth.test.ts[2m > [22mGET /api/auth/me (JWT protection)[2m > [22mrejects an expired token with 401[32m 17[2mms[22m[39m
+ [32mΓ£ô[39m tests/auth.test.ts[2m > [22mrole guard middleware[2m > [22mblocks a missing token with 401[32m 13[2mms[22m[39m
+ [32mΓ£ô[39m tests/auth.test.ts[2m > [22mrole guard middleware[2m > [22mblocks a normal user with 403[32m 17[2mms[22m[39m
+ [32mΓ£ô[39m tests/auth.test.ts[2m > [22mrole guard middleware[2m > [22mlets an admin through[32m 21[2mms[22m[39m
+ [32mΓ£ô[39m tests/bookings.test.ts[2m > [22mPOST /api/events/:id/book[2m > [22mrequires login[32m 105[2mms[22m[39m
+ [32mΓ£ô[39m tests/bookings.test.ts[2m > [22mPOST /api/events/:id/book[2m > [22mbooks tickets for the logged-in user and reduces available seats[32m 64[2mms[22m[39m
+ [32mΓ£ô[39m tests/bookings.test.ts[2m > [22mPOST /api/events/:id/book[2m > [22mkeeps the price from booking time even if the event price changes later[32m 48[2mms[22m[39m
+ [32mΓ£ô[39m tests/bookings.test.ts[2m > [22mPOST /api/events/:id/book[2m > [22mrejects zero, negative, fractional, text and missing ticket counts[32m 60[2mms[22m[39m
+ [32mΓ£ô[39m tests/bookings.test.ts[2m > [22mPOST /api/events/:id/book[2m > [22mrejects more tickets than the seats available and changes nothing[32m 36[2mms[22m[39m
+ [32mΓ£ô[39m tests/bookings.test.ts[2m > [22mPOST /api/events/:id/book[2m > [22mallows booking exactly the remaining seats[32m 38[2mms[22m[39m
+ [32mΓ£ô[39m tests/bookings.test.ts[2m > [22mPOST /api/events/:id/book[2m > [22mrejects a sold-out event[32m 34[2mms[22m[39m
+ [32mΓ£ô[39m tests/bookings.test.ts[2m > [22mPOST /api/events/:id/book[2m > [22mrejects an event that has already started[32m 34[2mms[22m[39m
+ [32mΓ£ô[39m tests/bookings.test.ts[2m > [22mPOST /api/events/:id/book[2m > [22mreturns 404 for an unknown or deleted event[32m 72[2mms[22m[39m
+ [32mΓ£ô[39m tests/bookings.test.ts[2m > [22mPOST /api/events/:id/book[2m > [22mnever oversells when many bookings arrive at the same time[32m 207[2mms[22m[39m
+ [32mΓ£ô[39m tests/bookings.test.ts[2m > [22mGET /api/bookings/me[2m > [22mrequires login[32m 22[2mms[22m[39m
+ [32mΓ£ô[39m tests/bookings.test.ts[2m > [22mGET /api/bookings/me[2m > [22mreturns an empty list for a user with no bookings[32m 20[2mms[22m[39m
+ [32mΓ£ô[39m tests/bookings.test.ts[2m > [22mGET /api/bookings/me[2m > [22mreturns only the logged-in user's bookings, newest first, with event details[32m 90[2mms[22m[39m
+ [32mΓ£ô[39m tests/bookings.test.ts[2m > [22mGET /api/bookings/me[2m > [22mkeeps cancelled bookings, and bookings of events deleted later[32m 59[2mms[22m[39m
+ [32mΓ£ô[39m tests/bookings.test.ts[2m > [22mPOST /api/bookings/:id/cancel[2m > [22mrequires login[32m 18[2mms[22m[39m
+ [32mΓ£ô[39m tests/bookings.test.ts[2m > [22mPOST /api/bookings/:id/cancel[2m > [22mcancels your own booking and restores the seats[32m 44[2mms[22m[39m
+ [32mΓ£ô[39m tests/bookings.test.ts[2m > [22mPOST /api/bookings/:id/cancel[2m > [22mkeeps the booking record after cancellation[32m 64[2mms[22m[39m
+ [32mΓ£ô[39m tests/bookings.test.ts[2m > [22mPOST /api/bookings/:id/cancel[2m > [22mrejects cancelling someone else's booking with 403, even for an admin[32m 87[2mms[22m[39m
+ [32mΓ£ô[39m tests/bookings.test.ts[2m > [22mPOST /api/bookings/:id/cancel[2m > [22mrejects cancelling twice and restores seats only once[32m 57[2mms[22m[39m
+ [32mΓ£ô[39m tests/bookings.test.ts[2m > [22mPOST /api/bookings/:id/cancel[2m > [22mrestores seats only once when two cancel requests arrive together[32m 69[2mms[22m[39m
+ [32mΓ£ô[39m tests/bookings.test.ts[2m > [22mPOST /api/bookings/:id/cancel[2m > [22mrejects cancelling after the event has started[32m 55[2mms[22m[39m
+ [32mΓ£ô[39m tests/bookings.test.ts[2m > [22mPOST /api/bookings/:id/cancel[2m > [22mreturns 404 for an unknown booking[32m 27[2mms[22m[39m
+ [32mΓ£ô[39m tests/health.test.ts[2m > [22mAPI basics[2m > [22mGET /api/health responds with status ok[32m 51[2mms[22m[39m
+ [32mΓ£ô[39m tests/health.test.ts[2m > [22mAPI basics[2m > [22mreturns a JSON 404 for unknown routes[32m 8[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m4 passed[39m[22m[90m (4)[39m
+[2m      Tests [22m [1m[32m89 passed[39m[22m[90m (89)[39m
+[2m   Start at [22m 09:29:38
+[2m   Duration [22m 29.91s[2m (import 54%, tests 42%, transform 4%)[22m
+
